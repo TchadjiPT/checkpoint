@@ -1,0 +1,19 @@
+{
+  "name": "quarantine-checkpoint-night-shift",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "tauri": "tauri",
+    "copy-three": "node -e \"require('fs').copyFileSync('node_modules/three/build/three.min.js','src/three.min.js')\"",
+    "dev": "npm run copy-three && tauri dev",
+    "build:exe": "npm run copy-three && tauri build",
+    "android:init": "tauri android init",
+    "build:apk": "npm run copy-three && tauri android build --apk"
+  },
+  "dependencies": {
+    "three": "0.128.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0"
+  }
+}
